@@ -3,6 +3,7 @@ from django import forms
 from django.core import mail
 from django.http import QueryDict
 
+from freeletter.block_forms import HeaderBlockForm
 from freeletter.blocks import (
     BlockType,
     objects_in_order,
@@ -65,3 +66,40 @@ def test_a_block_is_rendered_with_its_options_and_the_recipient():
     send_issue_email(issue, subscriber)
 
     assert "Hola Ana" in mail.outbox[0].alternatives[0][0]
+
+
+def _render(block_type, options, **context):
+    block = IssueBlock(block_type=block_type, options=options)
+    return block.render(context).strip()
+
+
+@pytest.mark.parametrize("block_type", ["header", "intro", "feature"])
+def test_a_built_in_block_with_nothing_written_renders_nothing(block_type):
+    assert _render(block_type, {}) == ""
+
+
+def test_the_intro_greets_by_name_only_when_there_is_one():
+    ana = Subscriber(email="a@example.com", name="Ana")
+
+    assert "Hola, Ana:" in _render("intro", {"greeting": "Hola"}, subscriber=ana)
+    assert "Hola:" in _render("intro", {"greeting": "Hola"})
+
+
+def test_the_header_shows_its_button_only_with_both_label_and_link():
+    options = {"title": "Otoño", "button_label": "Ver", "button_url": "/blog/"}
+
+    assert '<a href="/blog/">Ver</a>' in _render("header", options)
+    assert "<a " not in _render("header", {"title": "Otoño", "button_label": "Ver"})
+
+
+@pytest.mark.parametrize(
+    "link, valid",
+    [
+        ("https://example.com", True),
+        ("/blog/", True),
+        ("javascript:alert(1)", False),
+        ("//x", False),
+    ],
+)
+def test_links_written_by_an_editor_are_checked(link, valid):
+    assert HeaderBlockForm({"button_url": link}).is_valid() is valid

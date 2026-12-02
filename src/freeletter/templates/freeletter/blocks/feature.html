@@ -1,0 +1,9 @@
+{% if options.title or options.text %}
+<div class="freeletter-feature-block">
+    {% if block.image %}<img src="{{ block.image.url }}" alt="">{% endif %}
+    {% if options.eyebrow %}<p>{{ options.eyebrow }}</p>{% endif %}
+    {% if options.title %}<h3>{{ options.title }}</h3>{% endif %}
+    {% if options.text %}{{ options.text|linebreaks }}{% endif %}
+    {% if options.link_url and options.link_label %}<p><a href="{{ options.link_url }}">{{ options.link_label }}</a></p>{% endif %}
+</div>
+{% endif %}

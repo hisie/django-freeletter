@@ -151,3 +151,42 @@ msgstr "Se ha dado de baja correctamente."
 
 msgid "options"
 msgstr "opciones"
+
+msgid "Use an address starting with http://, https://, / or mailto:."
+msgstr "Usa una dirección que empiece por http://, https://, / o mailto:."
+
+msgid "Line above the title"
+msgstr "Texto sobre el título"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Button label"
+msgstr "Texto del botón"
+
+msgid "Button link"
+msgstr "Enlace del botón"
+
+msgid "Greeting"
+msgstr "Saludo"
+
+msgid "The subscriber's name is added after it."
+msgstr "Se añade detrás el nombre del suscriptor."
+
+msgid "Link label"
+msgstr "Texto del enlace"
+
+msgid "Link"
+msgstr "Enlace"
+
+msgid "Header"
+msgstr "Cabecera"
+
+msgid "Introduction"
+msgstr "Introducción"
+
+msgid "Feature"
+msgstr "Destacado"

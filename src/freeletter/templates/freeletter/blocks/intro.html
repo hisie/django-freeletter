@@ -1,0 +1,6 @@
+{% if options.greeting or options.text %}
+<div class="freeletter-intro-block">
+    {% if options.greeting %}<p>{{ options.greeting }}{% if subscriber.name %}, {{ subscriber.name }}{% endif %}:</p>{% endif %}
+    {% if options.text %}{{ options.text|linebreaks }}{% endif %}
+</div>
+{% endif %}

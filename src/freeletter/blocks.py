@@ -33,12 +33,13 @@ from typing import Any
 from django import forms
 from django.db.models import Model, QuerySet
 from django.template.loader import render_to_string
+from django.utils.functional import Promise
 
 
 @dataclass(frozen=True)
 class BlockType:
     slug: str
-    label: str
+    label: str | Promise  # a lazy translation is fine
     template_name: str
     # Whether this block type needs a content_object resolved via the
     # generic (content_type, object_id) pair — False for "html", which

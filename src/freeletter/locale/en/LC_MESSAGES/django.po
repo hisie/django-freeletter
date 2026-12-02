@@ -153,3 +153,42 @@ msgstr ""
 
 msgid "options"
 msgstr ""
+
+msgid "Use an address starting with http://, https://, / or mailto:."
+msgstr ""
+
+msgid "Line above the title"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Button label"
+msgstr ""
+
+msgid "Button link"
+msgstr ""
+
+msgid "Greeting"
+msgstr ""
+
+msgid "The subscriber's name is added after it."
+msgstr ""
+
+msgid "Link label"
+msgstr ""
+
+msgid "Link"
+msgstr ""
+
+msgid "Header"
+msgstr ""
+
+msgid "Introduction"
+msgstr ""
+
+msgid "Feature"
+msgstr ""
