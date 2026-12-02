@@ -5,6 +5,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-02
+
+### Added
+
+- Block options: a block type can declare its settings as a Django form
+  (`BlockType.form_class`); the values are stored in the new
+  `IssueBlock.options` (migration `0002`, run `migrate`) and reach the block's
+  template as `options`. Helpers `serialize_options` and `objects_in_order`.
+- `BlockType.get_context()` can be overridden to look things up before
+  rendering.
+- Blocks of a sent email are rendered with the recipient as `subscriber`.
+- Built-in block types `header`, `intro` and `feature`, translated into
+  Spanish. The block's picture is `IssueBlock.image`.
+
 ## [0.2.1] - 2026-10-09
 
 ### Fixed
@@ -61,7 +75,8 @@ stale relative to what's in git).
   recipient's send failure instead of aborting the run.
 - 17 tests, 96% coverage.
 
-[Unreleased]: https://github.com/hisie/django-freeletter/compare/0.2.1...HEAD
+[Unreleased]: https://github.com/hisie/django-freeletter/compare/0.3.0...HEAD
+[0.3.0]: https://github.com/hisie/django-freeletter/compare/0.2.1...0.3.0
 [0.2.1]: https://github.com/hisie/django-freeletter/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/hisie/django-freeletter/compare/0.1.1...0.2.0
 [0.1.1]: https://github.com/hisie/django-freeletter/compare/0.1.0...0.1.1

@@ -12,7 +12,7 @@ particular project's assumptions baked in — just Django.
   unsubscribe token.
 - `Issue`: a draft → queued → sent newsletter, made of ordered
   `IssueBlock`s.
-- **One built-in block type**: `"html"` — free-form content (rich text +
+- **Built-in block types**: `"header"`, `"intro"`, `"feature"`, and `"html"` — free-form content (rich text +
   an optional image). That's the only content type this package itself
   knows about.
 - A **pluggable block-type registry** (`freeletter.blocks`) — anything
@@ -83,6 +83,34 @@ An editor then creates an `IssueBlock` with `block_type="product"` and
 `content_object=<some product instance>` (e.g. via Django admin, or a
 host project's own dashboard) — freeletter resolves and renders it
 without ever importing the product model.
+
+### A block type with its own settings
+
+Give the type a plain Django form. The values are stored in
+`IssueBlock.options` (`serialize_options(form)`) and the template reads them as
+`options`; `subscriber` is there too while an email is being sent.
+
+```python
+class OfferForm(forms.Form):
+    title = forms.CharField(required=False)
+    code = forms.CharField(required=False)
+
+
+register_block_type(
+    BlockType(
+        slug="offer",
+        label=_("Offer"),
+        template_name="yourapp/freeletter_blocks/offer.html",
+        requires_object=False,
+        form_class=OfferForm,
+    )
+)
+```
+
+To look objects up (a form with a `ModelMultipleChoiceField` stores their keys),
+subclass `BlockType`, extend `get_context()` and use `objects_in_order()`.
+freeletter's own admin shows `options` as raw JSON; an editor that builds the
+form is the host's (or `django-oscar-freeletter`'s) job.
 
 ## Sending
 
