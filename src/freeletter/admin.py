@@ -21,7 +21,7 @@ class SubscriberAdmin(admin.ModelAdmin):
 class IssueBlockInline(admin.TabularInline):
     model = IssueBlock
     extra = 1
-    fields = ("sortorder", "block_type", "html", "image", "content_type", "object_id")
+    fields = ("sortorder", "block_type", "html", "image", "options", "content_type", "object_id")
 
 
 @admin.register(Issue)

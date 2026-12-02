@@ -148,3 +148,6 @@ msgstr "Casi está: revise su bandeja de entrada y pulse el enlace de confirmaci
 
 msgid "You've been unsubscribed."
 msgstr "Se ha dado de baja correctamente."
+
+msgid "options"
+msgstr "opciones"

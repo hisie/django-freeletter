@@ -42,7 +42,7 @@ def send_issue_email(
         "unsubscribe_url": unsubscribe_url,
         "archive_url": archive_url,
         "blocks": [
-            absolutize_html(block.render({"request": request}), request)
+            absolutize_html(block.render({"request": request, "subscriber": subscriber}), request)
             for block in issue.blocks.all()
         ],
     }

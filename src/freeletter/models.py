@@ -110,6 +110,9 @@ class IssueBlock(models.Model):
     html = models.TextField(_("content"), blank=True)
     image = models.ImageField(_("image"), upload_to="freeletter/blocks/%Y/%m/%d/", blank=True)
 
+    # The settings of a block type that has its own form (BlockType.form_class).
+    options = models.JSONField(_("options"), default=dict, blank=True)
+
     # Generic payload for a non-"html" block type.
     content_type = models.ForeignKey(
         ContentType,
