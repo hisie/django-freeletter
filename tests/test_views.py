@@ -88,3 +88,24 @@ def test_sent_issue_detail_renders_its_blocks(client):
 
     assert response.status_code == 200
     assert "Hello world" in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_confirmation_is_plain_text_without_an_html_template(client):
+    client.post(reverse("freeletter:subscribe"), {"email": "a@example.com"})
+
+    assert mail.outbox[0].alternatives == []
+
+
+@pytest.mark.django_db
+def test_confirmation_has_an_html_part_when_the_project_provides_one(client, settings, tmp_path):
+    template = tmp_path / "freeletter" / "email" / "confirm.html"
+    template.parent.mkdir(parents=True)
+    template.write_text('<a href="{{ confirm_url }}">Confirm</a>')
+    settings.TEMPLATES = [{**settings.TEMPLATES[0], "DIRS": [str(tmp_path)]}]
+
+    client.post(reverse("freeletter:subscribe"), {"email": "a@example.com"})
+
+    html, mimetype = mail.outbox[0].alternatives[0]
+    assert mimetype == "text/html"
+    assert Subscriber.objects.get().confirmation_token in html

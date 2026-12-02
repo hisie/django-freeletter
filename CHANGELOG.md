@@ -5,6 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-02
+
+### Added
+
+- The confirmation email is also sent as HTML when the project provides
+  `freeletter/email/confirm.html` (context: `subscriber`, `confirm_url`).
+  Without that template it stays plain text.
+
 ## [0.3.0] - 2026-12-02
 
 ### Added
@@ -75,7 +83,8 @@ stale relative to what's in git).
   recipient's send failure instead of aborting the run.
 - 17 tests, 96% coverage.
 
-[Unreleased]: https://github.com/hisie/django-freeletter/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/hisie/django-freeletter/compare/0.3.1...HEAD
+[0.3.1]: https://github.com/hisie/django-freeletter/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/hisie/django-freeletter/compare/0.2.1...0.3.0
 [0.2.1]: https://github.com/hisie/django-freeletter/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/hisie/django-freeletter/compare/0.1.1...0.2.0

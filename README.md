@@ -112,6 +112,13 @@ subclass `BlockType`, extend `get_context()` and use `objects_in_order()`.
 freeletter's own admin shows `options` as raw JSON; an editor that builds the
 form is the host's (or `django-oscar-freeletter`'s) job.
 
+## Confirmation email
+
+Override `freeletter/email/confirm_subject.txt` and `confirm.txt` to change
+it. It is plain text unless the project also provides
+`freeletter/email/confirm.html`, which is then sent as the HTML part. Context:
+`subscriber`, `confirm_url`.
+
 ## Sending
 
 ```
