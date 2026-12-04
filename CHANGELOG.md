@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Development status is now Production/Stable (was Alpha).
+
 ## [0.3.1] - 2026-12-02
 
 ### Added
